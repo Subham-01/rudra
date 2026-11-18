@@ -116,6 +116,13 @@ const defaultSliderImages = [
   },
 ];
 
+const reviewPlatforms = [
+  { name: 'Google', rating: '4.7', logo: '/images/review-platforms/google.svg', logoWidth: 76, logoHeight: 26 },
+  { name: 'Tripadvisor', rating: '4.9', logo: '/images/review-platforms/tripadvisor.svg', logoWidth: 126, logoHeight: 28 },
+  { name: 'MakeMyTrip', rating: '4.6', logo: '/images/review-platforms/makemytrip.svg', logoWidth: 94, logoHeight: 30 },
+  { name: 'Goibibo', rating: '4.6', logo: '/images/review-platforms/goibibo.svg', logoWidth: 94, logoHeight: 28 },
+];
+
 const serviceBlocks = [
   {
     title: 'Luxury Stay',
@@ -220,7 +227,7 @@ export default function HomePageClient({
   const hero = getParsedContent('hero', {
     bgImage: '/images/hotel-rudra-regency-motihari-reception4.JPG',
     eyebrow: 'Welcome to Hotel Rudra Regency',
-    heading: 'Hotel Rudra Regency — Luxury Hotel in Motihari, Bihar',
+    heading: 'The Luxury Awaits You',
     btn1: 'Explore Rooms',
     btn2: 'Book Directly',
   });
@@ -311,7 +318,7 @@ export default function HomePageClient({
 
   return (
     <div className="min-h-screen overflow-hidden bg-neutral-950 text-white">
-      <section className="relative min-h-screen overflow-hidden">
+      <section className="relative min-h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={hero.bgImage || "/images/hotel-rudra-regency-motihari-reception4.JPG"}
@@ -325,46 +332,69 @@ export default function HomePageClient({
         <div className="absolute inset-0 bg-gradient-to-b from-black/22 via-black/18 to-neutral-950/90" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(217,168,50,0.18),_transparent_35%)]" />
         
-        <div className="relative mx-auto flex min-h-screen max-w-7xl items-center justify-center px-4 pb-14 pt-40 sm:pt-44">
+        <div className="relative mx-auto flex min-h-[100svh] max-w-7xl items-center justify-center px-4 pb-5 pt-20 sm:pb-10 sm:pt-32">
           <div className="flex w-full max-w-5xl flex-col items-center">
             <div className="w-full">
               <AdminOverlayWrapper isAdmin={isAdmin} sectionKey="hero" label="Hero & Booking">
-                <div className="flex flex-col items-center py-6 text-center relative z-10">
-                  <p className="animate-fade-in-up mb-4 text-[11px] font-medium uppercase tracking-[0.32em] text-amber-300">
+                <div className="relative z-10 flex flex-col items-center py-3 text-center sm:py-4">
+                  <p className="animate-fade-in-up mb-3 text-[11px] font-medium uppercase tracking-[0.32em] text-amber-300">
                     {hero.eyebrow}
                   </p>
-                  <h1 className="animate-fade-in-up mx-auto max-w-4xl text-4xl font-bold leading-[1.02] sm:text-5xl lg:text-6xl drop-shadow-lg">
+                  <h1 className="animate-fade-in-up mx-auto max-w-4xl text-3xl font-bold leading-[1.02] sm:text-5xl lg:text-6xl drop-shadow-lg">
                     <span className="bg-gradient-to-r from-yellow-200 via-white to-yellow-200 bg-clip-text text-transparent drop-shadow-[0_2px_15px_rgba(251,191,36,0.3)]">
                       {hero.heading}
                     </span>
                   </h1>
-                  <div className="animate-fade-in-up mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row sm:gap-4">
-                    <Link href="/rooms" className={cn(primaryCtaClass, 'w-full sm:w-auto')}>{hero.btn1}</Link>
-                    <Link href={directBookingHref} className={cn(secondaryCtaClass, 'w-full sm:w-auto')}>{hero.btn2}</Link>
+                  <div className="animate-fade-in-up mt-4 flex w-full justify-center gap-2 sm:mt-5 sm:gap-4">
+                    <Link href="/rooms" className={cn(primaryCtaClass, 'min-w-0 flex-1 px-2 text-[10px] tracking-[0.06em] sm:w-auto sm:flex-none sm:px-8 sm:text-sm sm:tracking-[0.16em]')}>{hero.btn1}</Link>
+                    <Link href={directBookingHref} className={cn(secondaryCtaClass, 'min-w-0 flex-1 px-2 text-[10px] tracking-[0.06em] sm:w-auto sm:flex-none sm:px-8 sm:text-sm sm:tracking-[0.16em]')}>{hero.btn2}</Link>
                   </div>
                 </div>
               </AdminOverlayWrapper>
             </div>
+            <section aria-label="Guest ratings" className="animate-fade-in-up mt-3 w-full max-w-4xl rounded-2xl border border-amber-200/90 bg-gradient-to-br from-[#fffaf0] via-[#f6efdf] to-[#eee3cb] px-2.5 py-2.5 text-center shadow-[0_12px_36px_rgba(0,0,0,0.22)] sm:mt-4 sm:px-5 sm:py-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-neutral-700 sm:text-[11px]">
+                Trusted by guests on
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+                {reviewPlatforms.map(({ name, rating, logo, logoWidth, logoHeight }) => (
+                  <div key={name} aria-label={`${name} guest rating: ${rating} out of 5`} className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-[#e9dec8] bg-white/90 px-2 py-2.5 shadow-sm transition-shadow hover:shadow-md sm:gap-2 sm:py-3">
+                    <span className="flex h-[30px] items-center justify-center">
+                      <Image
+                        src={logo}
+                        alt={`${name} logo`}
+                        width={logoWidth}
+                        height={logoHeight}
+                        className="max-h-[28px] w-auto object-contain"
+                      />
+                    </span>
+                    <span className="text-sm font-bold leading-none text-neutral-900">
+                      {rating} <span className="text-amber-500">★</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
             <div className="animate-fade-in-up mt-4 w-full max-w-5xl">
               <Card className="rounded-[28px] border-white/10 bg-neutral-950/75 text-white shadow-none backdrop-blur-xl">
-                <CardContent className="p-4 md:p-5">
-                  <div className="grid gap-3 md:grid-cols-[1fr_1fr_0.9fr_auto]">
-                    <label className="block text-left">
+                <CardContent className="p-3 sm:p-4">
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(8.5rem,auto)]">
+                    <label className="block min-w-0 text-left">
                       <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">Check-In</span>
-                      <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="w-full rounded-2xl border border-white/10 bg-neutral-900/85 px-4 py-3 text-sm outline-none focus:border-amber-400" />
+                      <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className="w-full min-w-0 rounded-2xl border border-white/10 bg-neutral-900/85 px-2 py-3 text-xs outline-none focus:border-amber-400 sm:px-4 sm:text-sm" />
                     </label>
-                    <label className="block text-left">
+                    <label className="block min-w-0 text-left">
                       <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">Check-Out</span>
-                      <input type="date" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="w-full rounded-2xl border border-white/10 bg-neutral-900/85 px-4 py-3 text-sm outline-none focus:border-amber-400" />
+                      <input type="date" value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className="w-full min-w-0 rounded-2xl border border-white/10 bg-neutral-900/85 px-2 py-3 text-xs outline-none focus:border-amber-400 sm:px-4 sm:text-sm" />
                     </label>
-                    <label className="block text-left">
+                    <label className="block min-w-0 text-left">
                       <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">Guests</span>
-                      <select value={guests} onChange={(e) => setGuests(e.target.value)} className="w-full rounded-2xl border border-white/10 bg-neutral-900/85 px-4 py-3 text-sm outline-none focus:border-amber-400">
+                      <select value={guests} onChange={(e) => setGuests(e.target.value)} className="w-full min-w-0 rounded-2xl border border-white/10 bg-neutral-900/85 px-2 py-3 text-xs outline-none focus:border-amber-400 sm:px-4 sm:text-sm">
                         <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option>
                       </select>
                     </label>
                     <div className="flex items-end">
-                      <Link href={bookingHref} className={cn(primaryCtaClass, 'w-full md:min-h-[50px]')}>Book Now</Link>
+                      <Link href={bookingHref} className={cn(primaryCtaClass, 'w-full min-h-[50px] px-3 sm:px-6')}>Book Now</Link>
                     </div>
                   </div>
                 </CardContent>

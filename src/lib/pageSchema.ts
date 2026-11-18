@@ -16,7 +16,7 @@ export const pageSchemas: Record<string, any> = {
         defaultValue: {
           bgImage: '/images/hotel-rudra-regency-motihari-reception4.JPG',
           eyebrow: 'Welcome to Hotel Rudra Regency',
-          heading: 'Where Royalty Meets Refined Luxury',
+          heading: 'The Luxury Awaits You',
           btn1: 'Explore Rooms',
           btn2: 'Book Directly',
         }

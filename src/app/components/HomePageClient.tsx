@@ -406,7 +406,7 @@ export default function HomePageClient({
 
       <AdminOverlayWrapper isAdmin={isAdmin} sectionKey="hotelVideo" label="Hotel Overview Video">
         <VideoSection 
-          src="/videos/home.mp4" 
+          youtubeUrl="https://www.youtube.com/shorts/U7bzhVUYNjQ"
           title="Experience Rudra Regency" 
           description="A glimpse into the luxury, comfort, and hospitality that awaits you in Motihari." 
         />

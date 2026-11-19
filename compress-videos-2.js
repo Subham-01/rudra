@@ -6,7 +6,6 @@ const fs = require('fs');
 ffmpeg.setFfmpegPath(ffmpegInstaller.path);
 
 const videoMap = [
-  { source: 'videos/Reception .mp4', target: 'public/videos/home.mp4' },
   { source: 'videos/Banquest Hall Instagram Reel For ad   (2).mp4', target: 'public/videos/banquet.mp4' },
 ];
 

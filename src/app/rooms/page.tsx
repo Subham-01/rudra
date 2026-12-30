@@ -49,6 +49,12 @@ const defaultRooms = [
   },
 ];
 
+const roomStartingPrices: Record<string, string> = {
+  "Premium Deluxe Room": "₹3,449",
+  "Royal Semi-Suite": "₹5,499",
+  "Royal Suite": "₹6,999",
+};
+
 const defaultFeatures = [
   {
     icon: "✨",
@@ -309,13 +315,16 @@ export default async function RoomsPage(props: { searchParams: Promise<{ editMod
                       </div>
                     </div>
 
-                    <div className="mt-auto flex">
+                    <div className="mt-auto flex flex-col items-start gap-2">
                       <Link
                         href={createHotelInquiryLink(`the ${room.name} at Hotel Rudra Regency`, [], whatsappNumber)}
                         className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 px-6 py-3 text-sm font-bold uppercase tracking-[0.16em] text-black shadow-lg shadow-amber-500/20 transition hover:shadow-amber-500/35 sm:w-auto"
                       >
-                        Check Availability
+                        Starting at {roomStartingPrices[room.name] || "Contact for pricing"}
                       </Link>
+                      <p className="text-xs leading-5 text-neutral-500">
+                        Rates are indicative and subject to change. Please confirm the final rate when booking.
+                      </p>
                     </div>
                   </div>
                 </article>

@@ -18,6 +18,12 @@ const quickLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+const policyLinks = [
+  { label: "Refund Policy", href: "/refund-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+];
+
 import AdminOverlayWrapper from "./AdminOverlayWrapper";
 
 export default function Footer({ settings = {}, footerData = {}, isEditMode = false }: { settings?: Record<string, string>, footerData?: Record<string, any>, isEditMode?: boolean }) {
@@ -159,6 +165,16 @@ export default function Footer({ settings = {}, footerData = {}, isEditMode = fa
                 </li>
               ))}
               </ul>
+            <p className="mb-4 mt-8 text-lg font-semibold text-white">Policies</p>
+            <ul className="space-y-3 text-neutral-400">
+              {policyLinks.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="transition-colors hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>
